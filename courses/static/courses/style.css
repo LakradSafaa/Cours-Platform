@@ -1,0 +1,593 @@
+/* ==========================================================================
+   1. RESET & VARIABLES GLOBALES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bordeaux: #7B1E3D;
+    --bordeaux-dark: #5c142d;
+    --violet: #6C3DB8;
+    --violet-dark: #532B88;
+    --bg: #F8F6FB;
+    --white: #FFFFFF;
+    --text: #2D2D2D;
+    --muted: #777;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .08);
+    --shadow-hover: 0 20px 40px rgba(0, 0, 0, .12);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   2. HERO & HEADERS
+   ========================================================================== */
+.hero {
+    background: linear-gradient(135deg, var(--bordeaux), var(--violet));
+    padding: 80px 20px;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, .08);
+    border-radius: 50%;
+    top: -100px;
+    right: -100px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: auto;
+}
+
+.hero-logo {
+    width: 100px !important;
+    height: 100px !important;
+    object-fit: contain;
+    border-radius: 18px;
+    background: white;
+    padding: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .18);
+    display: block;
+    margin: 0 auto 25px auto;
+    animation: float 4s ease-in-out infinite;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    opacity: .95;
+}
+
+.sub-hero {
+    background: linear-gradient(135deg, var(--bordeaux), var(--violet));
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.sub-hero h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   3. LAYOUT & RECHERCHE
+   ========================================================================== */
+.container {
+    width: 90%;
+    max-width: 1300px;
+    margin: 40px auto;
+}
+
+.search-wrapper {
+    margin-bottom: 35px;
+}
+
+.search {
+    width: 100%;
+    padding: 18px 24px;
+    border: none;
+    border-radius: 50px;
+    background: white;
+    font-size: 16px;
+    box-shadow: var(--shadow);
+    transition: .3s;
+}
+
+.search:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(108, 61, 184, .18);
+}
+
+.section-title {
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    font-size: 28px;
+    color: var(--bordeaux);
+}
+
+/* ==========================================================================
+   4. CARTES DE COURS
+   ========================================================================== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+}
+
+.card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    transition: .35s;
+    display: flex;
+    flex-direction: column;
+    min-height: 260px;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.card-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--violet), #8E67D2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+.card h3 {
+    font-size: 21px;
+    line-height: 1.5;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.card-desc {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    flex: 1;
+}
+
+.card-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-doc,
+.btn-video {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: 14px;
+    color: white;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn-doc {
+    background: var(--violet);
+}
+
+.btn-doc:hover {
+    background: var(--violet-dark);
+}
+
+.btn-video {
+    background: var(--bordeaux);
+}
+
+.btn-video:hover {
+    background: var(--bordeaux-dark);
+}
+
+/* ==========================================================================
+   5. PAGE DÉTAILS / FICHIERS
+   ========================================================================== */
+.top-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: var(--violet);
+    font-weight: 600;
+    background: white;
+    padding: 12px 18px;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    transition: .3s;
+}
+
+.back-btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-video-main {
+    text-decoration: none;
+    background: var(--bordeaux);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn-video-main:hover {
+    background: var(--bordeaux-dark);
+}
+
+.files-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 22px;
+}
+
+.file-card {
+    background: white;
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    transition: .3s;
+}
+
+.file-card:hover {
+    transform: translateY(-4px);
+}
+
+.file-header {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.file-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: #F2ECFB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.file-info h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+    line-height: 1.5;
+    color: var(--text);
+}
+
+.file-info span {
+    color: var(--muted);
+    font-size: 13px;
+    word-break: break-word;
+}
+
+.file-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-open,
+.btn-download {
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: 12px;
+    color: white;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn-open {
+    background: var(--violet);
+}
+
+.btn-open:hover {
+    background: var(--violet-dark);
+}
+
+.btn-download {
+    background: var(--bordeaux);
+}
+
+.btn-download:hover {
+    background: var(--bordeaux-dark);
+}
+
+.empty-state {
+    background: white;
+    border-radius: 22px;
+    padding: 50px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    grid-column: 1 / -1;
+}
+
+.empty-state h2 {
+    color: var(--muted);
+}
+
+/* ==========================================================================
+   6. FOOTER
+   ========================================================================== */
+footer {
+    margin-top: 70px;
+    background: white;
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    border-top: 1px solid #eee;
+}
+
+/* ==========================================================================
+   7. CHATBOT CSS
+   ========================================================================== */
+#chat-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--bordeaux), var(--violet));
+    color: white;
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .25);
+    transition: .3s;
+    z-index: 9999;
+}
+
+#chat-button:hover {
+    transform: scale(1.1);
+}
+
+#chat-window {
+    position: fixed;
+    bottom: 105px;
+    right: 25px;
+    width: 360px;
+    height: 520px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9998;
+}
+
+.chat-header {
+    background: linear-gradient(135deg, var(--bordeaux), var(--violet));
+    color: white;
+    padding: 16px 20px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#close-chat {
+    cursor: pointer;
+    font-size: 18px;
+    opacity: 0.8;
+    transition: 0.2s;
+}
+
+#close-chat:hover {
+    opacity: 1;
+}
+
+.chat-body {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #FAFAFA;
+}
+
+.bot-message, .user-message {
+    display: flex;
+    gap: 10px;
+    max-width: 85%;
+}
+
+.user-message {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.bot-message .message {
+    background: white;
+    border-radius: 0 16px 16px 16px;
+    padding: 12px 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    font-size: 14px;
+    color: var(--text);
+}
+
+.user-message .message {
+    background: var(--violet);
+    color: white;
+    border-radius: 16px 0 16px 16px;
+    padding: 12px 16px;
+    font-size: 14px;
+}
+
+.bot-avatar {
+    font-size: 20px;
+}
+
+.examples {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.example-btn {
+    background: var(--bg);
+    border: 1px solid #E0E0E0;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.example-btn:hover {
+    background: var(--violet);
+    color: white;
+    border-color: var(--violet);
+}
+
+.chat-footer {
+    display: flex;
+    padding: 12px;
+    background: white;
+    border-top: 1px solid #EEE;
+    gap: 8px;
+}
+
+.chat-footer input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #DDD;
+    border-radius: 20px;
+    outline: none;
+    font-size: 14px;
+}
+
+.chat-footer button {
+    background: var(--violet);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.chat-footer button:hover {
+    background: var(--violet-dark);
+}
+
+/* ==========================================================================
+   8. ANIMATIONS & RESPONSIVE
+   ========================================================================== */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+@media(max-width: 900px) {
+    .hero h1 { font-size: 40px; }
+    .files-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 768px) {
+    .hero { padding: 60px 20px; }
+    .hero-logo { font-size: 58px; }
+    .hero h1 { font-size: 32px; }
+    .hero p { font-size: 16px; }
+    .cards { grid-template-columns: 1fr; }
+    .card-buttons, .file-actions, .top-actions { flex-direction: column; }
+    .btn-open, .btn-download { width: 100%; }
+    .back-btn, .btn-video-main { text-align: center; }
+    .container { width: 94%; }
+    
+    #chat-window {
+        width: 90%;
+        right: 5%;
+        bottom: 95px;
+        height: 70vh;
+    }
+}
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-menu span {
+    color: #374151;
+    font-weight: 500;
+}
+
+.logout-btn {
+    border: none;
+    background: #ef4444;
+    color: white;
+    padding: 9px 16px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.logout-btn:hover {
+    background: #dc2626;
+    transform: translateY(-1px);
+}

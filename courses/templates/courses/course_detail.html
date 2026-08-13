@@ -1,0 +1,126 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ folder_name }}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'courses/style.css' %}">
+
+</head>
+
+<body>
+
+<header class="sub-hero">
+
+    <h1>📚 {{ folder_name }}</h1>
+
+    <p>Consulter ou télécharger les ressources du cours</p>
+
+</header>
+
+
+<main class="container">
+
+    <div class="top-actions">
+
+        <a href="/" class="back-btn">
+            ⬅ Retour à l'accueil
+        </a>
+
+        {% if video_link %}
+        <a href="{{ video_link }}" target="_blank" class="btn-video-main">
+            🎥 Voir les vidéos
+        </a>
+        {% endif %}
+
+    </div>
+
+
+    <!-- Liste des fichiers -->
+
+    <div class="files-grid">
+
+        {% for file in files %}
+
+        <div class="file-card">
+
+            <div class="file-header">
+
+                <div class="file-icon">
+
+                    {% if 'pdf' in file.mimeType %}
+                        📄
+
+                    {% elif 'video' in file.mimeType %}
+                        🎥
+
+                    {% elif 'zip' in file.mimeType %}
+                        📦
+
+                    {% elif 'presentation' in file.mimeType %}
+                        📊
+
+                    {% elif 'spreadsheet' in file.mimeType %}
+                        📈
+
+                    {% elif 'word' in file.mimeType %}
+                        📝
+
+                    {% else %}
+                        📁
+                    {% endif %}
+
+                </div>
+
+                <div class="file-info">
+
+                    <h3>{{ file.name }}</h3>
+
+                    <span>{{ file.mimeType }}</span>
+
+                </div>
+
+            </div>
+
+            <div class="file-actions">
+
+                {% if file.webViewLink %}
+                <a href="{{ file.webViewLink }}" target="_blank" class="btn-open">
+                    👁️ Ouvrir
+                </a>
+                {% endif %}
+
+                {% if file.webContentLink %}
+                <a href="{{ file.webContentLink }}" class="btn-download">
+                    ⬇ Télécharger
+                </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-state">
+
+            <h2>Aucun fichier disponible</h2>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</main>

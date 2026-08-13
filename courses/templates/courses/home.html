@@ -1,0 +1,2094 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Plateforme Master BDCC</title>
+
+<!-- Google Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+>
+
+<!-- CSS principal -->
+<link
+    rel="stylesheet"
+    href="{% static 'courses/style.css' %}"
+>
+
+<!-- CSS Chatbot -->
+<link
+    rel="stylesheet"
+    href="{% static 'courses/chatbot.css' %}"
+>
+```
+
+</head>
+
+<body>
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header class="hero">
+
+```
+<div class="hero-content">
+
+    <div class="user-bar">
+
+        {% if user.is_authenticated %}
+
+            <div class="user-menu">
+
+                <span>
+                    👤 {{ user.username }}
+                </span>
+
+                <form
+                    method="post"
+                    action="{% url 'logout' %}"
+                    class="logout-form"
+                >
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="logout-btn"
+                    >
+                        Déconnexion
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="hero-icon">
+        🎓
+    </div>
+
+
+    <h1>
+        Plateforme Master BDCC
+    </h1>
+
+
+    <p>
+        Votre espace d'apprentissage pour les cours,
+        documents, vidéos et ressources pédagogiques.
+    </p>
+
+</div>
+```
+
+</header>
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="container">
+
+```
+<!-- Recherche -->
+
+<div class="search-wrapper">
+
+    <input
+        id="searchInput"
+        class="search"
+        type="text"
+        placeholder="🔍 Rechercher une matière..."
+        autocomplete="off"
+    >
+
+</div>
+
+
+
+<!-- Titre -->
+
+<div class="section-title">
+
+    <h2>
+        📚 Mes matières
+    </h2>
+
+    <p>
+        {{ folders|length }} matières disponibles
+    </p>
+
+</div>
+
+
+
+<!-- =====================================================
+     CARTES DES COURS
+====================================================== -->
+
+<div class="cards" id="courseCards">
+
+    {% for folder in folders %}
+
+    <div
+        class="card course-card"
+        data-course-name="{{ folder.name|lower }}"
+    >
+
+        <div class="card-top">
+
+            <div class="card-icon">
+                📘
+            </div>
+
+            <h3>
+                {{ folder.name }}
+            </h3>
+
+        </div>
+
+
+        <p class="card-desc">
+
+            Supports de cours, travaux pratiques,
+            examens et vidéos.
+
+        </p>
+
+
+        <div class="card-buttons">
+
+            <a
+                href="{% url 'course_detail' folder.id %}"
+                class="btn-doc"
+            >
+                📄 Documents
+            </a>
+
+
+            {% if folder.video_link %}
+
+            <a
+                href="{{ folder.video_link }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-video"
+            >
+                🎥 Vidéos
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty-state">
+
+        <h2>
+            Aucun cours disponible
+        </h2>
+
+        <p>
+            Les matières seront affichées ici
+            lorsqu'elles seront disponibles.
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- Message recherche vide -->
+
+<div
+    id="noResults"
+    class="empty-state"
+    style="display: none;"
+>
+
+    <h2>
+        🔎 Aucun résultat
+    </h2>
+
+    <p>
+        Aucune matière ne correspond à votre recherche.
+    </p>
+
+</div>
+```
+
+</main>
+
+<!-- =========================================================
+     CHATBOT
+========================================================= -->
+
+<button
+id="chat-button"
+class="chat-button"
+type="button"
+aria-label="Ouvrir le chatbot"
+
+>
+
+```
+🤖
+```
+
+</button>
+
+<div
+    id="chat-window"
+    class="chat-window"
+    style="display: none;"
+>
+
+```
+<!-- Chat Header -->
+
+<div class="chat-header">
+
+    <div class="chat-title">
+
+        <div class="chat-avatar">
+            🤖
+        </div>
+
+        <div>
+
+            <strong>
+                Assistant BDCC
+            </strong>
+
+            <small>
+                Assistant pédagogique
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <button
+        id="close-chat"
+        class="close-chat"
+        type="button"
+        aria-label="Fermer le chatbot"
+    >
+        ×
+    </button>
+
+</div>
+
+
+
+<!-- Chat Body -->
+
+<div
+    class="chat-body"
+    id="chat-body"
+>
+
+    <div class="bot-message">
+
+        <div class="bot-avatar">
+            🤖
+        </div>
+
+
+        <div class="message">
+
+            <h4>
+                Bienvenue !
+            </h4>
+
+
+            <p>
+                Bonjour 👋
+            </p>
+
+
+            <p>
+                Je suis votre assistant pédagogique.
+                Je peux vous aider à retrouver vos ressources
+                et à comprendre vos cours.
+            </p>
+
+
+            <p>
+                Je peux notamment vous aider à :
+            </p>
+
+
+            <ul>
+
+                <li>
+                    📚 Trouver une matière
+                </li>
+
+                <li>
+                    📄 Rechercher un document PDF
+                </li>
+
+                <li>
+                    🎥 Retrouver une vidéo
+                </li>
+
+                <li>
+                    🧠 Expliquer un concept
+                </li>
+
+                <li>
+                    🤖 Répondre à vos questions techniques
+                </li>
+
+            </ul>
+
+
+            <div class="examples">
+
+                <strong>
+                    Essayez par exemple :
+                </strong>
+
+
+                <button
+                    class="example-btn"
+                    type="button"
+                    onclick="sendExample('Où est le cours Deep Learning ?')"
+                >
+                    Où est le cours Deep Learning ?
+                </button>
+
+
+                <button
+                    class="example-btn"
+                    type="button"
+                    onclick="sendExample('Je cherche les vidéos Python.')"
+                >
+                    Je cherche les vidéos Python.
+                </button>
+
+
+                <button
+                    class="example-btn"
+                    type="button"
+                    onclick="sendExample('Explique le Machine Learning.')"
+                >
+                    Explique le Machine Learning.
+                </button>
+
+
+                <button
+                    class="example-btn"
+                    type="button"
+                    onclick="sendExample('Où trouver les cours Big Data ?')"
+                >
+                    Où trouver les cours Big Data ?
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- Chat Footer -->
+
+<div class="chat-footer">
+
+    <input
+        id="user-message"
+        type="text"
+        placeholder="Posez votre question..."
+        autocomplete="off"
+    >
+
+
+    <button
+        id="send-btn"
+        type="button"
+    >
+        Envoyer
+    </button>
+
+</div>
+```
+
+</div>
+
+<!-- =========================================================
+     RECHERCHE DES COURS
+========================================================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput =
+        document.getElementById("searchInput");
+
+    const courseCards =
+        document.querySelectorAll(".course-card");
+
+    const noResults =
+        document.getElementById("noResults");
+
+
+    if (!searchInput) {
+        return;
+    }
+
+
+    searchInput.addEventListener("input", function () {
+
+        const search =
+            searchInput.value
+                .toLowerCase()
+                .trim();
+
+
+        let visibleCards = 0;
+
+
+        courseCards.forEach(function (card) {
+
+            const courseName =
+                card.dataset.courseName || "";
+
+
+            if (
+                courseName.includes(search)
+                || search === ""
+            ) {
+
+                card.style.display = "";
+
+                visibleCards++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+
+        if (noResults) {
+
+            noResults.style.display =
+                visibleCards === 0
+                    ? "block"
+                    : "none";
+
+        }
+
+    });
+
+});
+
+</script>
+
+<!-- =========================================================
+     CHATBOT JAVASCRIPT
+========================================================= -->
+
+<script src="{% static 'courses/chatbot.js' %}"></script>
+
+</body>
+
+</html>
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Plateforme Master BDCC
+    </title>
+
+
+    <!-- =====================================================
+         GOOGLE FONT
+    ====================================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         CSS
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="{% static 'courses/style.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'courses/chatbot.css' %}"
+    >
+
+
+    <style>
+
+        /* =====================================================
+           HEADER UTILISATEUR
+        ===================================================== */
+
+        .user-area {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-left: auto;
+
+        }
+
+
+        .user-name {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+        }
+
+
+        .logout-form {
+
+            margin: 0;
+
+            padding: 0;
+
+        }
+
+
+        .logout-btn {
+
+            border: none;
+
+            padding: 9px 16px;
+
+            border-radius: 10px;
+
+            background: #ef4444;
+
+            color: white;
+
+            font-family: inherit;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.25s ease;
+
+        }
+
+
+        .logout-btn:hover {
+
+            background: #dc2626;
+
+            transform: translateY(-1px);
+
+        }
+
+
+        /* =====================================================
+           CHATBOT
+        ===================================================== */
+
+        #chat-button {
+
+            position: fixed;
+
+            right: 25px;
+
+            bottom: 25px;
+
+            width: 64px;
+
+            height: 64px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7b2cbf,
+                    #5a189a
+                );
+
+            color: white;
+
+            font-size: 29px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 25px
+                rgba(0, 0, 0, 0.25);
+
+            z-index: 9999;
+
+            transition: 0.25s ease;
+
+        }
+
+
+        #chat-button:hover {
+
+            transform: scale(1.08);
+
+        }
+
+
+        #chat-window {
+
+            position: fixed;
+
+            right: 25px;
+
+            bottom: 105px;
+
+            width: 370px;
+
+            height: 540px;
+
+            background: white;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 20px 50px
+                rgba(0, 0, 0, 0.25);
+
+            display: none;
+
+            flex-direction: column;
+
+            overflow: hidden;
+
+            z-index: 9998;
+
+        }
+
+
+        /* =====================================================
+           CHAT HEADER
+        ===================================================== */
+
+        .chat-header {
+
+            padding: 16px 18px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7b2cbf,
+                    #5a189a
+                );
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+        }
+
+
+        .chat-header-info {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+
+        .chat-header-avatar {
+
+            width: 40px;
+
+            height: 40px;
+
+            border-radius: 50%;
+
+            background: rgba(255,255,255,0.18);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 21px;
+
+        }
+
+
+        .chat-header h3 {
+
+            margin: 0;
+
+            font-size: 15px;
+
+        }
+
+
+        .chat-header span {
+
+            font-size: 11px;
+
+            opacity: 0.8;
+
+        }
+
+
+        #close-chat {
+
+            border: none;
+
+            background: transparent;
+
+            color: white;
+
+            font-size: 23px;
+
+            cursor: pointer;
+
+        }
+
+
+        /* =====================================================
+           CHAT BODY
+        ===================================================== */
+
+        .chat-body {
+
+            flex: 1;
+
+            padding: 15px;
+
+            overflow-y: auto;
+
+            background: #f8f9fc;
+
+        }
+
+
+        .bot-message {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 8px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .bot-avatar {
+
+            width: 30px;
+
+            height: 30px;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            background: #ede9fe;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+
+        .message {
+
+            max-width: 82%;
+
+            padding: 10px 13px;
+
+            border-radius: 12px;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+        }
+
+
+        .bot-message-content {
+
+            background: white;
+
+            color: #333;
+
+            box-shadow:
+                0 2px 8px
+                rgba(0,0,0,0.06);
+
+        }
+
+
+        .user-wrapper {
+
+            text-align: right;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .user-message {
+
+            display: inline-block;
+
+            background: #0d6efd;
+
+            color: white;
+
+            text-align: left;
+
+        }
+
+
+        /* =====================================================
+           EXEMPLES
+        ===================================================== */
+
+        .examples {
+
+            margin-top: 10px;
+
+        }
+
+
+        .examples strong {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-size: 12px;
+
+        }
+
+
+        .example-btn {
+
+            display: block;
+
+            width: 100%;
+
+            border: 1px solid #ddd;
+
+            background: white;
+
+            padding: 8px;
+
+            margin-bottom: 6px;
+
+            border-radius: 8px;
+
+            text-align: left;
+
+            font-family: inherit;
+
+            font-size: 11px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+
+        .example-btn:hover {
+
+            background: #f1edff;
+
+            border-color: #7b2cbf;
+
+        }
+
+
+        /* =====================================================
+           CHAT FOOTER
+        ===================================================== */
+
+        .chat-footer {
+
+            display: flex;
+
+            gap: 8px;
+
+            padding: 12px;
+
+            border-top: 1px solid #eee;
+
+            background: white;
+
+        }
+
+
+        #user-message {
+
+            flex: 1;
+
+            min-width: 0;
+
+            border: 1px solid #ddd;
+
+            border-radius: 10px;
+
+            padding: 10px 12px;
+
+            outline: none;
+
+            font-family: inherit;
+
+            font-size: 13px;
+
+        }
+
+
+        #user-message:focus {
+
+            border-color: #7b2cbf;
+
+        }
+
+
+        #send-btn {
+
+            border: none;
+
+            border-radius: 10px;
+
+            padding: 0 14px;
+
+            background: #7b2cbf;
+
+            color: white;
+
+            font-family: inherit;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+        }
+
+
+        #send-btn:hover {
+
+            background: #5a189a;
+
+        }
+
+
+        #send-btn:disabled {
+
+            opacity: 0.6;
+
+            cursor: not-allowed;
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 600px) {
+
+            #chat-window {
+
+                right: 12px;
+
+                left: 12px;
+
+                bottom: 90px;
+
+                width: auto;
+
+                height: 70vh;
+
+            }
+
+
+            #chat-button {
+
+                right: 18px;
+
+                bottom: 18px;
+
+            }
+
+
+            .user-area {
+
+                gap: 6px;
+
+            }
+
+
+            .user-name {
+
+                display: none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header>
+
+    <div class="header-content">
+
+        <div class="logo">
+
+            📚
+
+            <span>
+                Master BDCC
+            </span>
+
+        </div>
+
+
+        {% if user.is_authenticated %}
+
+        <div class="user-area">
+
+            <div class="user-name">
+
+                👤
+
+                <span>
+                    {{ user.username }}
+                </span>
+
+            </div>
+
+
+            <form
+                method="post"
+                action="{% url 'logout' %}"
+                class="logout-form"
+            >
+
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="logout-btn"
+                >
+                    Déconnexion
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="container">
+
+
+    <!-- RECHERCHE -->
+
+    <div class="search-wrapper">
+
+        <input
+            id="searchInput"
+            class="search"
+            type="text"
+            placeholder="🔍 Rechercher une matière..."
+            autocomplete="off"
+        >
+
+    </div>
+
+
+    <!-- TITRE -->
+
+    <div class="section-title">
+
+        <h2>
+            📚 Mes matières
+        </h2>
+
+        <p>
+            {{ folders|length }}
+            matières disponibles
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         CARTES
+    ====================================================== -->
+
+    <div
+        class="cards"
+        id="coursesContainer"
+    >
+
+        {% for folder in folders %}
+
+        <div
+            class="card course-card"
+            data-name="{{ folder.name|lower }}"
+        >
+
+            <div class="card-top">
+
+                <div class="card-icon">
+                    📘
+                </div>
+
+                <h3>
+                    {{ folder.name }}
+                </h3>
+
+            </div>
+
+
+            <p class="card-desc">
+
+                Supports de cours,
+                travaux pratiques,
+                examens et vidéos.
+
+            </p>
+
+
+            <div class="card-buttons">
+
+                <a
+                    href="{% url 'course_detail' folder.id %}"
+                    class="btn-doc"
+                >
+                    📄 Documents
+                </a>
+
+
+                {% if folder.video_link %}
+
+                <a
+                    href="{{ folder.video_link }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-video"
+                >
+                    🎥 Vidéos
+                </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        {% empty %}
+
+        <div class="empty-state">
+
+            <h2>
+                Aucun cours disponible
+            </h2>
+
+            <p>
+                Aucun dossier n'a été trouvé sur Google Drive.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+</main>
+
+
+<!-- =========================================================
+     CHATBOT BUTTON
+========================================================= -->
+
+<button
+    id="chat-button"
+    type="button"
+    aria-label="Ouvrir le chatbot"
+>
+    🤖
+</button>
+
+
+<!-- =========================================================
+     CHATBOT WINDOW
+========================================================= -->
+
+<div
+    id="chat-window"
+    aria-label="Assistant pédagogique"
+>
+
+
+    <!-- HEADER -->
+
+    <div class="chat-header">
+
+        <div class="chat-header-info">
+
+            <div class="chat-header-avatar">
+                🤖
+            </div>
+
+            <div>
+
+                <h3>
+                    Assistant pédagogique
+                </h3>
+
+                <span>
+                    Disponible
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <button
+            id="close-chat"
+            type="button"
+            aria-label="Fermer"
+        >
+            ×
+        </button>
+
+    </div>
+
+
+    <!-- BODY -->
+
+    <div
+        class="chat-body"
+        id="chat-body"
+    >
+
+        <div class="bot-message">
+
+            <div class="bot-avatar">
+                🤖
+            </div>
+
+
+            <div class="message bot-message-content">
+
+                <strong>
+                    Bienvenue 👋
+                </strong>
+
+                <p>
+                    Je suis votre assistant pédagogique.
+                </p>
+
+                <p>
+                    Je peux vous aider à :
+                </p>
+
+                <ul>
+
+                    <li>
+                        📚 Trouver une matière
+                    </li>
+
+                    <li>
+                        📄 Rechercher un document
+                    </li>
+
+                    <li>
+                        🎥 Retrouver une vidéo
+                    </li>
+
+                    <li>
+                        🧠 Expliquer un concept
+                    </li>
+
+                    <li>
+                        🤖 Répondre à vos questions
+                    </li>
+
+                </ul>
+
+
+                <div class="examples">
+
+                    <strong>
+                        Essayez :
+                    </strong>
+
+
+                    <button
+                        class="example-btn"
+                        type="button"
+                        onclick="sendExample('Où est le cours Deep Learning ?')"
+                    >
+                        Où est le cours Deep Learning ?
+                    </button>
+
+
+                    <button
+                        class="example-btn"
+                        type="button"
+                        onclick="sendExample('Je cherche les vidéos Python.')"
+                    >
+                        Je cherche les vidéos Python.
+                    </button>
+
+
+                    <button
+                        class="example-btn"
+                        type="button"
+                        onclick="sendExample('Explique le Machine Learning.')"
+                    >
+                        Explique le Machine Learning.
+                    </button>
+
+
+                    <button
+                        class="example-btn"
+                        type="button"
+                        onclick="sendExample('Où trouver les cours Big Data ?')"
+                    >
+                        Où trouver les cours Big Data ?
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="chat-footer">
+
+        <input
+            id="user-message"
+            type="text"
+            placeholder="Posez votre question..."
+            autocomplete="off"
+        >
+
+
+        <button
+            id="send-btn"
+            type="button"
+        >
+            Envoyer
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+
+        // =====================================================
+        // ELEMENTS
+        // =====================================================
+
+        const chatButton =
+            document.getElementById(
+                "chat-button"
+            );
+
+
+        const chatWindow =
+            document.getElementById(
+                "chat-window"
+            );
+
+
+        const closeChat =
+            document.getElementById(
+                "close-chat"
+            );
+
+
+        const sendBtn =
+            document.getElementById(
+                "send-btn"
+            );
+
+
+        const userInput =
+            document.getElementById(
+                "user-message"
+            );
+
+
+        const chatBody =
+            document.getElementById(
+                "chat-body"
+            );
+
+
+        const searchInput =
+            document.getElementById(
+                "searchInput"
+            );
+
+
+        // =====================================================
+        // CSRF DJANGO
+        // =====================================================
+
+        function getCookie(name) {
+
+            let cookieValue = null;
+
+            if (document.cookie) {
+
+                const cookies =
+                    document.cookie.split(";");
+
+                for (
+                    let cookie of cookies
+                ) {
+
+                    cookie =
+                        cookie.trim();
+
+
+                    if (
+                        cookie.substring(
+                            0,
+                            name.length + 1
+                        ) ===
+                        (name + "=")
+                    ) {
+
+                        cookieValue =
+                            decodeURIComponent(
+                                cookie.substring(
+                                    name.length + 1
+                                )
+                            );
+
+                        break;
+
+                    }
+
+                }
+
+            }
+
+            return cookieValue;
+        }
+
+
+        const csrftoken =
+            getCookie("csrftoken");
+
+
+        // =====================================================
+        // OUVRIR CHAT
+        // =====================================================
+
+        if (
+            chatButton &&
+            chatWindow
+        ) {
+
+            chatButton.addEventListener(
+                "click",
+                function () {
+
+                    chatWindow.style.display =
+                        "flex";
+
+
+                    if (userInput) {
+
+                        userInput.focus();
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        // =====================================================
+        // FERMER CHAT
+        // =====================================================
+
+        if (
+            closeChat &&
+            chatWindow
+        ) {
+
+            closeChat.addEventListener(
+                "click",
+                function () {
+
+                    chatWindow.style.display =
+                        "none";
+
+                }
+            );
+
+        }
+
+
+        // =====================================================
+        // ENVOYER
+        // =====================================================
+
+        if (sendBtn) {
+
+            sendBtn.addEventListener(
+                "click",
+                sendMessage
+            );
+
+        }
+
+
+        if (userInput) {
+
+            userInput.addEventListener(
+                "keydown",
+                function (event) {
+
+                    if (
+                        event.key === "Enter"
+                    ) {
+
+                        event.preventDefault();
+
+                        sendMessage();
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        // =====================================================
+        // CHATBOT
+        // =====================================================
+
+        function sendMessage() {
+
+            if (!userInput) {
+                return;
+            }
+
+
+            const text =
+                userInput.value.trim();
+
+
+            if (!text) {
+                return;
+            }
+
+
+            appendMessage(
+                text,
+                "user"
+            );
+
+
+            userInput.value = "";
+
+
+            if (sendBtn) {
+
+                sendBtn.disabled = true;
+
+                sendBtn.textContent = "…";
+
+            }
+
+
+            const loading =
+                appendMessage(
+                    "🤖 Je réfléchis...",
+                    "bot",
+                    true
+                );
+
+
+            fetch(
+                "{% url 'chatbot_api' %}",
+                {
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json",
+
+                        "X-CSRFToken":
+                            csrftoken
+
+                    },
+
+                    credentials: "same-origin",
+
+                    body: JSON.stringify(
+                        {
+                            message: text
+                        }
+                    )
+                }
+            )
+
+            .then(
+                function (response) {
+
+                    if (
+                        response.status === 403
+                    ) {
+
+                        throw new Error(
+                            "CSRF_ERROR"
+                        );
+
+                    }
+
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            "HTTP_" +
+                            response.status
+                        );
+
+                    }
+
+
+                    return response.json();
+
+                }
+            )
+
+            .then(
+                function (data) {
+
+                    if (loading) {
+                        loading.remove();
+                    }
+
+
+                    if (data.reply) {
+
+                        appendMessage(
+                            data.reply,
+                            "bot"
+                        );
+
+                    } else {
+
+                        appendMessage(
+                            "🤖 Aucune réponse reçue.",
+                            "bot"
+                        );
+
+                    }
+
+                }
+            )
+
+            .catch(
+                function (error) {
+
+                    console.error(
+                        "Erreur chatbot :",
+                        error
+                    );
+
+
+                    if (loading) {
+                        loading.remove();
+                    }
+
+
+                    let message =
+                        "🤖 Impossible de contacter le serveur.";
+
+
+                    if (
+                        error.message ===
+                        "CSRF_ERROR"
+                    ) {
+
+                        message =
+                            "🔒 Erreur de sécurité CSRF. Rechargez la page.";
+
+                    }
+
+
+                    appendMessage(
+                        message,
+                        "bot"
+                    );
+
+                }
+            )
+
+            .finally(
+                function () {
+
+                    if (sendBtn) {
+
+                        sendBtn.disabled =
+                            false;
+
+                        sendBtn.textContent =
+                            "Envoyer";
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        // =====================================================
+        // AFFICHER MESSAGE
+        // =====================================================
+
+        function appendMessage(
+            text,
+            sender,
+            loading = false
+        ) {
+
+            if (!chatBody) {
+                return null;
+            }
+
+
+            const wrapper =
+                document.createElement(
+                    "div"
+                );
+
+
+            if (sender === "user") {
+
+                wrapper.className =
+                    "chat-message-wrapper user-wrapper";
+
+
+                const message =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                message.className =
+                    "message user-message";
+
+
+                message.textContent =
+                    text;
+
+
+                wrapper.appendChild(
+                    message
+                );
+
+            } else {
+
+                wrapper.className =
+                    "bot-message";
+
+
+                if (loading) {
+
+                    wrapper.classList.add(
+                        "loading-message"
+                    );
+
+                }
+
+
+                const avatar =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                avatar.className =
+                    "bot-avatar";
+
+
+                avatar.textContent =
+                    "🤖";
+
+
+                const message =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                message.className =
+                    "message bot-message-content";
+
+
+                /*
+                 * Les réponses Gemini/Django peuvent
+                 * contenir du HTML.
+                 */
+
+                message.innerHTML =
+                    text;
+
+
+                wrapper.appendChild(
+                    avatar
+                );
+
+
+                wrapper.appendChild(
+                    message
+                );
+
+            }
+
+
+            chatBody.appendChild(
+                wrapper
+            );
+
+
+            chatBody.scrollTop =
+                chatBody.scrollHeight;
+
+
+            return wrapper;
+
+        }
+
+
+        // =====================================================
+        // BOUTONS EXEMPLES
+        // =====================================================
+
+        window.sendExample =
+            function (message) {
+
+                if (!userInput) {
+                    return;
+                }
+
+
+                userInput.value =
+                    message;
+
+
+                sendMessage();
+
+            };
+
+
+        // =====================================================
+        // RECHERCHE DES MATIERES
+        // =====================================================
+
+        if (searchInput) {
+
+            searchInput.addEventListener(
+                "input",
+                function () {
+
+                    const search =
+                        searchInput.value
+                            .toLowerCase()
+                            .trim();
+
+
+                    const cards =
+                        document.querySelectorAll(
+                            ".course-card"
+                        );
+
+
+                    cards.forEach(
+                        function (card) {
+
+                            const name =
+                                card.dataset.name ||
+                                "";
+
+
+                            if (
+                                name.includes(
+                                    search
+                                )
+                            ) {
+
+                                card.style.display =
+                                    "";
+
+                            } else {
+
+                                card.style.display =
+                                    "none";
+
+                            }
+
+                        }
+                    );
+
+                }
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>
